@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "cba4229deb699dbe244fd4dcc3b41ff23d6690a9af2a23b589d0679e5cb6508d",
-      "source": {
-        "revision": "f035b2200251ca713d2881c9b38f0dce76403ca8",
-        "path": "README.md",
-        "sha256": "92d80f0ac0fb95646a71953cb1388cc5bd8fb99974ffd662930782af59fa1a28",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "p. 25, the final question on infinitely many integers satisfying equation (1).",
-        "prior_credit": "Schinzel’s Theorem 14, applied to the square of an odd integer minus one, gives infinitude. Erdős Problems credits Agustín Meza with observing the implication. Teräväinen’s Theorem 1.19 gives positive lower natural density. The OpenAI joint law also gives infinitude by Dickman positivity."
-      },
       "reading": {
         "en": {
           "statement": "For an integer $m\\ge2$, let $P(m)$ denote its largest prime factor. For every pair of positive real numbers $\\alpha,\\beta$, are there infinitely many integers $n\\ge2$ for which both $P(n)<n^\\alpha$ and $P(n+1)<n^\\beta$ hold? Equivalently, for every natural number $N$, must there be such an $n>N$?",
@@ -35,7 +23,43 @@
           "title": "满足两个光滑性上界的相邻整数是否有无穷多对",
           "value": "用任意一对正实指数及印刷式的两个严格上界，形式化原文的无穷性问题。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "第 9 行排除 n=0,1，n+1≥3。两个小于号都排除恰落在阈值上的值。正指数允许小于、等于或大于一。",
+        "correspondence": {
+          "conclusion": "每对正实指数下，式（1）的整数解无穷多。Target.lean 第 9 行要求每个自然数 N 后存在同一个 n≥2，使两条严格不等式同时成立。",
+          "correspondence": "式（1）、冻结稿第 5、31 行和 Target.lean 第 4–5 行都以 n 为两项幂的底数。自然数见证集无穷当且仅当它无上界。",
+          "definitions": "第 25 页定义 P(m) 为最大素因子。冻结稿第 5、31 行采用 m≥2，Target.lean 第 3–5 行用 Nat.maxPrimeFac，并把自然数素因子转为实数比较。",
+          "hypotheses": "对任意 α、β∈ℝ，分别要求 α>0 和 β>0。冻结稿第 13、35 行及 Target.lean 第 8 行一致。",
+          "reviewer": "site-review-E1GKGfgJ97PkNOxcNXXjyMBZoDgtEsFfT_wXMH0wc50",
+          "scope": "本项对应式（1）后的无穷性末问。式（1）的自然密度存在性和式前使用第二底数 n+1 的独立性另有结论量词。",
+          "source_statement": "Er76d，印刷第 25 页，PDF 第 1 页，式（1）及紧接的末问。原文写道 “for every α > 0, β > 0 there are infinitely many integers satisfying (1).”"
+        },
+        "dependencies": "冻结文件导入 Mathlib，使用 Nat.maxPrimeFac、实数幂与自然数次序。公开文献和上游 Lean 只用于核对解答范围，本次审核采用源码静态比对。",
+        "domains": "所计整数 n≥2 与 Lean 自然数见证 2≤n 一一对应。实指数作用于实数底数，N 取全部自然数。",
+        "evidence": {
+          "audit_sha256": "298a68a848f39133f947655aec0041d061d8bc619270c1f52d5543d27f3783cd",
+          "owner_pull_request": 1,
+          "proposal_sha256": "20946853bbcaece99c9691e4d589146053b734659194623574f33837551af45c"
+        },
+        "nonvacuity": "正实指数域及可选截点均有元素。取 α=β=2 时，每个 n≥2 都满足两式，因为 P(n)≤n 且 P(n+1)≤n+1<n²。",
+        "preparer": "site-publication-f035b2200251ca713d2881c9b38f0dce76403ca8",
+        "reviewer": "site-review-E1GKGfgJ97PkNOxcNXXjyMBZoDgtEsFfT_wXMH0wc50",
+        "source_sha256": "92d80f0ac0fb95646a71953cb1388cc5bd8fb99974ffd662930782af59fa1a28",
+        "target_digest": "cba4229deb699dbe244fd4dcc3b41ff23d6690a9af2a23b589d0679e5cb6508d"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "p. 25, the final question on infinitely many integers satisfying equation (1).",
+        "path": "README.md",
+        "prior_credit": "Schinzel’s Theorem 14, applied to the square of an odd integer minus one, gives infinitude. Erdős Problems credits Agustín Meza with observing the implication. Teräväinen’s Theorem 1.19 gives positive lower natural density. The OpenAI joint law also gives infinitude by Dickman positivity.",
+        "revision": "f035b2200251ca713d2881c9b38f0dce76403ca8",
+        "sha256": "92d80f0ac0fb95646a71953cb1388cc5bd8fb99974ffd662930782af59fa1a28"
+      },
+      "state": "ready",
+      "target_digest": "cba4229deb699dbe244fd4dcc3b41ff23d6690a9af2a23b589d0679e5cb6508d"
     }
   }
 }
