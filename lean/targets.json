@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-031901-2B4B-ErdosInfinitelyManyConsecutiveSmoothPairs",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "cba4229deb699dbe244fd4dcc3b41ff23d6690a9af2a23b589d0679e5cb6508d",
+      "source": {
+        "revision": "f660bd45fb2304ef1064db5974dd58e400f291f0",
+        "path": "README.md",
+        "sha256": "1e95d7b3af913a8c667338f97c763d4f4f688aeadccf86dbcb32051803e7168a",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "p. 25, the final question on infinitely many integers satisfying equation (1).",
+        "prior_credit": "Schinzel’s Theorem 14, applied to the square of an odd integer minus one, gives infinitude. Erdős Problems credits Agustín Meza with observing the implication. Teräväinen’s Theorem 1.19 gives positive lower natural density. The OpenAI joint law also gives infinitude by Dickman positivity."
+      },
+      "reading": {
+        "en": {
+          "statement": "For an integer $m\\ge2$, let $P(m)$ denote its largest prime factor. For every pair of positive real numbers $\\alpha,\\beta$, are there infinitely many integers $n\\ge2$ for which both $P(n)<n^\\alpha$ and $P(n+1)<n^\\beta$ hold? Equivalently, for every natural number $N$, must there be such an $n>N$?",
+          "title": "Infinitely many consecutive integers satisfying two smoothness bounds",
+          "value": "Formalize the infinitude question using every positive pair of exponents and the two strict bounds in the printed equation."
+        },
+        "zh": {
+          "statement": "对整数 $m\\ge2$，记 $P(m)$ 为它的最大素因子。任取正实数 $\\alpha,\\beta$，是否有无穷多个整数 $n\\ge2$ 同时满足 $P(n)<n^\\alpha$ 和 $P(n+1)<n^\\beta$？等价地，对每个自然数 $N$，是否都有满足这两条不等式的 $n>N$？",
+          "title": "满足两个光滑性上界的相邻整数是否有无穷多对",
+          "value": "用任意一对正实指数及印刷式的两个严格上界，形式化原文的无穷性问题。"
+        }
+      }
+    }
+  }
 }
