@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For an integer $m\\ge2$, let $P(m)$ denote its largest prime factor.",
+      "id": "largest-prime-factor",
+      "lean_fragment": "def erdos928PrintedEvent (a b : ℝ) (n : ℕ) : Prop :=\n  (n.maxPrimeFac : ℝ) < (n : ℝ) ^ a ∧\n    ((n + 1).maxPrimeFac : ℝ) < (n : ℝ) ^ b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The parameters $\\alpha$ and $\\beta$ are positive real numbers.",
+      "id": "positive-real-exponents",
+      "lean_fragment": "∀ a b : ℝ, 0 < a → 0 < b →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "both $P(n)<n^\\alpha$ and $P(n+1)<n^\\beta$ hold",
+      "id": "printed-strict-bounds",
+      "lean_fragment": "(n.maxPrimeFac : ℝ) < (n : ℝ) ^ a ∧\n    ((n + 1).maxPrimeFac : ℝ) < (n : ℝ) ^ b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "是否有无穷多个整数 $n\\ge2$ 同时满足 $P(n)<n^\\alpha$ 和 $P(n+1)<n^\\beta$？等价地，对每个自然数 $N$，是否都有满足这两条不等式的 $n>N$？",
+      "id": "unbounded-witnesses",
+      "lean_fragment": "∀ N : ℕ, ∃ n : ℕ, 2 ≤ n ∧ N < n ∧ erdos928PrintedEvent a b n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f035b2200251ca713d2881c9b38f0dce76403ca8",
+  "reading": {
+    "en": {
+      "contribution": "The frozen statement expresses Erdős’s infinitude question as the existence of a witness beyond each natural cutoff for every positive real exponent pair. It preserves the two strict comparisons and the common base in printed equation (1).",
+      "credit": "Paul Erdős posed the question. Andrzej Schinzel’s Theorem 14 implies infinitude, an observation credited by Erdős Problems to Agustín Meza. Joni Teräväinen obtained positive lower natural density for interior rectangles. OpenAI proved the joint Dickman law in ordinary natural density.",
+      "motivation": "Erdős asked whether there are arbitrarily large pairs of consecutive integers whose largest prime factors both lie below prescribed powers of the smaller integer.",
+      "statement": "For an integer $m\\ge2$, let $P(m)$ denote its largest prime factor. For every pair of positive real numbers $\\alpha,\\beta$, are there infinitely many integers $n\\ge2$ for which both $P(n)<n^\\alpha$ and $P(n+1)<n^\\beta$ hold? Equivalently, for every natural number $N$, must there be such an $n>N$?",
+      "title": "Infinitely many consecutive integers satisfying two smoothness bounds"
+    },
+    "zh": {
+      "contribution": "冻结命题把无穷性写成任意正实指数对下、每个自然数截点之后均有见证，并保留式（1）的两处严格比较和共同底数。",
+      "credit": "保罗·埃尔德什提出原问。申策尔定理 14 蕴含无穷性，Erdős Problems 将这一推导归于阿古斯丁·梅萨。泰雷韦宁证明内部矩形有正下自然密度，OpenAI 证明了普通自然密度下的联合迪克曼定律。",
+      "motivation": "埃尔德什问，能否找到任意大的相邻整数，使两者的最大素因子都低于较小整数的相应幂。",
+      "statement": "对整数 $m\\ge2$，记 $P(m)$ 为它的最大素因子。任取正实数 $\\alpha,\\beta$，是否有无穷多个整数 $n\\ge2$ 同时满足 $P(n)<n^\\alpha$ 和 $P(n+1)<n^\\beta$？等价地，对每个自然数 $N$，是否都有满足这两条不等式的 $n>N$？",
+      "title": "满足两个光滑性上界的相邻整数是否有无穷多对"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-031901-2B4B-ErdosInfinitelyManyConsecutiveSmoothPairs",
+  "review_scope": {
+    "boundary_cases": "第 9 行排除 n=0,1，n+1≥3。两个小于号都排除恰落在阈值上的值。正指数允许小于、等于或大于一。",
+    "correspondence": {
+      "conclusion": "每对正实指数下，式（1）的整数解无穷多。Target.lean 第 9 行要求每个自然数 N 后存在同一个 n≥2，使两条严格不等式同时成立。",
+      "correspondence": "式（1）、冻结稿第 5、31 行和 Target.lean 第 4–5 行都以 n 为两项幂的底数。自然数见证集无穷当且仅当它无上界。",
+      "definitions": "第 25 页定义 P(m) 为最大素因子。冻结稿第 5、31 行采用 m≥2，Target.lean 第 3–5 行用 Nat.maxPrimeFac，并把自然数素因子转为实数比较。",
+      "hypotheses": "对任意 α、β∈ℝ，分别要求 α>0 和 β>0。冻结稿第 13、35 行及 Target.lean 第 8 行一致。",
+      "reviewer": "site-review-E1GKGfgJ97PkNOxcNXXjyMBZoDgtEsFfT_wXMH0wc50",
+      "scope": "本项对应式（1）后的无穷性末问。式（1）的自然密度存在性和式前使用第二底数 n+1 的独立性另有结论量词。",
+      "source_statement": "Er76d，印刷第 25 页，PDF 第 1 页，式（1）及紧接的末问。原文写道 “for every α > 0, β > 0 there are infinitely many integers satisfying (1).”"
+    },
+    "dependencies": "冻结文件导入 Mathlib，使用 Nat.maxPrimeFac、实数幂与自然数次序。公开文献和上游 Lean 只用于核对解答范围，本次审核采用源码静态比对。",
+    "domains": "所计整数 n≥2 与 Lean 自然数见证 2≤n 一一对应。实指数作用于实数底数，N 取全部自然数。",
+    "nonvacuity": "正实指数域及可选截点均有元素。取 α=β=2 时，每个 n≥2 都满足两式，因为 P(n)≤n 且 P(n+1)≤n+1<n²。",
+    "preparer": "site-publication-f035b2200251ca713d2881c9b38f0dce76403ca8",
+    "reviewer": "site-review-E1GKGfgJ97PkNOxcNXXjyMBZoDgtEsFfT_wXMH0wc50",
+    "source_sha256": "92d80f0ac0fb95646a71953cb1388cc5bd8fb99974ffd662930782af59fa1a28",
+    "target_digest": "cba4229deb699dbe244fd4dcc3b41ff23d6690a9af2a23b589d0679e5cb6508d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "p. 25, the final question on infinitely many integers satisfying equation (1).",
+    "path": "README.md",
+    "prior_credit": "Schinzel’s Theorem 14, applied to the square of an odd integer minus one, gives infinitude. Erdős Problems credits Agustín Meza with observing the implication. Teräväinen’s Theorem 1.19 gives positive lower natural density. The OpenAI joint law also gives infinitude by Dickman positivity.",
+    "revision": "f035b2200251ca713d2881c9b38f0dce76403ca8",
+    "sha256": "92d80f0ac0fb95646a71953cb1388cc5bd8fb99974ffd662930782af59fa1a28"
+  },
+  "source_digest": "92d80f0ac0fb95646a71953cb1388cc5bd8fb99974ffd662930782af59fa1a28",
+  "sources": {
+    "README.md": {
+      "sha256": "92d80f0ac0fb95646a71953cb1388cc5bd8fb99974ffd662930782af59fa1a28"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef erdos928PrintedEvent (a b : ℝ) (n : ℕ) : Prop :=\n  (n.maxPrimeFac : ℝ) < (n : ℝ) ^ a ∧\n    ((n + 1).maxPrimeFac : ℝ) < (n : ℝ) ^ b\n\ndef wishpool_target_prop : Prop :=\n    ∀ a b : ℝ, 0 < a → 0 < b →\n      ∀ N : ℕ, ∃ n : ℕ, 2 ≤ n ∧ N < n ∧ erdos928PrintedEvent a b n\n",
+    "state": "preparing",
+    "target_digest": "cba4229deb699dbe244fd4dcc3b41ff23d6690a9af2a23b589d0679e5cb6508d"
+  },
+  "target_id": "proposition"
+}

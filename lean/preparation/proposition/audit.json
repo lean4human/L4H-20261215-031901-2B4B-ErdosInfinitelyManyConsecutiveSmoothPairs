@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "见证始于二。Lean 对零和一的默认取值不会参与目标内的任何见证。",
+      "clause": "largest-prime-factor",
+      "conclusion": "事件的第一个比较取 n 的最大素因子，第二个比较取 n+1 的最大素因子。",
+      "definitions": "大写 P(m) 表示最大素因子。Lean 取 Nat.maxPrimeFac 并把结果强制转换到实数。",
+      "dependencies": "封存源码第 1 行导入 Mathlib，第 3–5 行通过 Nat.maxPrimeFac 和自然数到实数的强制转换表达原定义。",
+      "hypotheses": "冻结目标要求 n≥2，因而 n 与 n+1 都处于最大素因子的正整数定义域。",
+      "nonvacuity": "以 n=2 为例，两次调用分别取 2 与 3，两个函数值都已定义且可用于实数比较。",
+      "quantifiers": "原文定义对每个参与比较且具有素因子的整数 m 生效。两个取值在同一个见证 n 上使用。",
+      "scope_and_credit": "定义直接见 Paul Erdős 的 Er76d 印刷第 25 页，以 “Denote by P(m)” 起始的段落。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零指数和负指数在正性条件排除的范围内。一及大于一的正实指数仍落在原问内。",
+      "clause": "positive-real-exponents",
+      "conclusion": "每一对正实指数都要得到无穷多解。一个指数对的证明不能充当其他指数对的见证。",
+      "definitions": "对应原文的 α 与 β，类型 ℝ 使两处幂均使用实指数。Lean 两个正性条件各自独立。",
+      "dependencies": "正性和实数幂采用 Mathlib 的实数次序与幂运算。目标文件没有为指数另加上界。",
+      "hypotheses": "原文末句写明 every α > 0, β > 0。冻结中英文假设和 Lean 第 8 行逐项保留。",
+      "nonvacuity": "例如 a=b=2 满足两项前提，且任意 n≥2 时有 P(n)≤n 和 P(n+1)≤n+1<n²。",
+      "quantifiers": "先全称量化一对实指数 a、b，然后分别要求严格正，截点和见证均位于它们之后。",
+      "scope_and_credit": "Er76d 第 25 页末问的指数域为所有正实数。Bloom 索引的主句使用内部指数来问自然密度。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "正指数即使使 P(n) 或 P(n+1) 恰等于阈值，该点也不能作这条严格不等式的见证。",
+      "clause": "printed-strict-bounds",
+      "conclusion": "第 4–5 行两个比较符均为 <，合取顺序与印刷式（1）及冻结中英文一致。",
+      "definitions": "式（1）的右边顺次是 n^α 与 n^β。n+1 出现在第二个最大素因子的自变量内。",
+      "dependencies": "两项均使用实数比较和实数幂。第二底数从同一个自然数 n 转为实数，冻结表达式与原式直接对应。",
+      "hypotheses": "n≥2 保证实数底数大于一，因此更小的指数可把已知解答中的弱上界送入冻结严格上界。",
+      "nonvacuity": "冻结条件在指数 2、2 和见证 n=2 时成立，得到 2<4 与 3<4。",
+      "quantifiers": "对已给定的两个指数和同一个整数 n 求合取。两个阈值对应各自的指数。",
+      "scope_and_credit": "Er76d 第 25 页式（1）固定此合取。OpenAI 定理 1.1 通过两个更小的正指数给出蕴含。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "N=0 和 N=1 仍受 n≥2 限制。N<n 明确保留截点之后的见证条件。",
+      "clause": "unbounded-witnesses",
+      "conclusion": "给出每个 N 后的见证就回答了无限多解的问题，有限多个见证无法通过全部截点。",
+      "definitions": "无穷性在自然数有序集中等价于任意截点之后都有元素，有界集合只能落在有限初段。",
+      "dependencies": "自然数有限初段与无界性的等价用于阅读对照。写成 Lean 时直接以 ∀ N 和 ∃ n 表达。",
+      "hypotheses": "合取内要求 2≤n 和 N<n，且同一个 n 还须满足前面定义的式（1）事件。",
+      "nonvacuity": "任意给定 N，n=max(2,N+1) 符合两个纯次序条件。素因子不等式仍需单独满足。",
+      "quantifiers": "正指数给定后，对每个 N∈ℕ 要存在一个 n∈ℕ。该 n 可随指数和截点一起变化。",
+      "scope_and_credit": "Erdős 的末问指定无穷解。Schinzel 定理 14、Teräväinen 定理 1.19 和联合迪克曼定律都能回答这一方向。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "20946853bbcaece99c9691e4d589146053b734659194623574f33837551af45c",
+  "repository": "lean4human/L4H-20261215-031901-2B4B-ErdosInfinitelyManyConsecutiveSmoothPairs",
+  "reviewer_operation": "site-review-E1GKGfgJ97PkNOxcNXXjyMBZoDgtEsFfT_wXMH0wc50",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Er76d 印刷第 25 页的式（1）逐项是 P(n)<n^α 和 P(n+1)<n^β。紧接该式的末问对每对正实指数询问解集是否无穷。冻结稿第 5、31 行及 Target.lean 第 3–9 行保留定义域、指数域、共用底数、严格性、同一见证和对所有截点的量词。无穷的自然数子集必无上界，有界子集包含于有限初段。反之，无上界的集合必无穷，所以证明或否定冻结目标都完整回答所选子问。式前独立性、式（1）的密度存在性及后来的固定截点上尾各有单独陈述。",
+  "source_digest": "92d80f0ac0fb95646a71953cb1388cc5bd8fb99974ffd662930782af59fa1a28",
+  "target_id": "proposition"
+}
